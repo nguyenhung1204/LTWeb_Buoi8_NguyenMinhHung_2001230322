@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title - Trang Du Lịch</title>
+    <link rel="stylesheet" href="~/Content/Style.css" />
+</head>
+<body>
+    <div class="header">
+        <!-- Góc trái: Tìm kiếm -->
+        <div class="header-left">
+            <form action="@Url.Action("TimKiem", "Home")" method="get" class="search-form">
+                <input type="text" name="keyword" placeholder="Tìm tour du lịch..." required />
+                <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </form>
+        </div>
+
+        <!-- Giữa: Logo + mô tả -->
+        <div class="header-center">
+            <h1><a href="@Url.Action("Index", "Home")">TRIPPY</a></h1>
+            <p>Website du lịch - Trải nghiệm tuyệt vời</p>
+        </div>
+
+        <!-- Góc phải: Đăng nhập -->
+        <div class="header-right">
+            @if (Session["KHACHHANG"] == null)
+            {
+                <a href="@Url.Action("DangNhap", "Home")" class="btn-login">Đăng nhập</a>
+            }
+            else
+            {
+                <span>Xin chào, @Session["TENKH"]!</span>
+                <a href="@Url.Action("DangXuat", "Home")" class="btn-logout">Đăng xuất</a>
+            }
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Menu bên trái -->
+        <div class="menu">
+            <h3>Danh Mục Tour</h3>
+            <ul>
+                @foreach (var dm in ViewBag.DanhMuc as List<LTWeb_Buoi7.Models.DanhMuc>)
+                {
+                    <li>
+                        <a href="@Url.Action("TourTheoDanhMuc", "Home", new { maDM = dm.MaDM })">
+                            @dm.TenDM
+                        </a>
+                    </li>
+                }
+            </ul>
+        </div>
+
+        <!-- Nội dung bên phải -->
+        <div class="content">
+            @RenderBody()
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Bản quyền © 2025 - Trippy.vn</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+﻿@model IEnumerable<LTWeb_Buoi7.Models.Tour>
+@{
+    ViewBag.Title = "Danh sách tour du lịch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Danh sách Tour Du Lịch</h2>
+
+<div class="tour-list">
+    @foreach (var t in Model)
+    {
+        <div class="tour-item">
+            <img src="~/Content/Images/@t.Hinh" alt="@t.TenTour" width="250" />
+            <h3>@t.TenTour</h3>
+            <p><b>Giá vé:</b> @t.GiaVe.ToString("N0") VNĐ</p>
+            <p><b>Nơi khởi hành:</b> @t.NoiKhoiHanh</p>
+            <p><b>Ngày đi:</b> @t.NgayDi.ToShortDateString()</p>
+            <a href="@Url.Action("ChiTietTour", "Home", new { maTour = t.MaTour })">Xem chi tiết</a>
+        </div>
+    }
+</div>
